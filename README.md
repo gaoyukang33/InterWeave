@@ -5,6 +5,9 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.05040">
+    <img src="https://img.shields.io/badge/arXiv-2612.05040-b31b1b?style=for-the-badge&labelColor=555555&logo=arxiv&logoColor=white" alt="arXiv">
+  </a>
   <a href="https://gaoyukang33.github.io/InterWeave.web/">
     <img src="https://img.shields.io/badge/Project-Page-97ca00?style=for-the-badge&labelColor=555555&logo=googlechrome&logoColor=white" alt="Project Page">
   </a>
@@ -267,11 +270,14 @@ Use `python model_training/code/infer_stage1.py --help` or
 If you find InterWeave useful, please cite:
 
 ```bibtex
-@misc{gao2027interweave,
-  title  = {InterWeave: Bring Human--Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation},
-  author = {Gao, Yukang and Chen, Xingyu and Gu, Yi and Cao, Hanyang and Zhou, Yangchen and Zhang, Fanghai and Xu, Renjing and Han, Lei},
-  year   = {2027},
-  note   = {Project page: https://gaoyukang33.github.io/InterWeave.web/}
+@misc{gao2026interweavebringhumanobjectinteractions,
+  title={InterWeave: Bring Human-Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation}, 
+  author={Yukang Gao and Xingyu Chen and Yi Gu and Hanyang Cao and Yangchen Zhou and Fanghai Zhang and Renjing Xu and Lei Han},
+  year={2026},
+  eprint={2612.05040},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.05040}, 
 }
 ```
 
