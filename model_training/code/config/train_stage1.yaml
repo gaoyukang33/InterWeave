@@ -1,0 +1,72 @@
+defaults:
+  - dataset: stage1
+  - guidance:
+      - stage1
+  - model:
+      - stage1
+  - sampler:
+      - stage1
+  - _self_
+
+exp_name: interweave_stage1
+sample_type: diffusion
+train: true
+load_state_dict: false
+batch_size: 256
+lr: 0.0001
+epochs: 501
+device: cuda:0
+use_tensorboard: true
+ckpt_interval: 20
+exp_dir: ${oc.env:ROOT_DIR}/results/${exp_name}
+
+w: 1
+num_gpus: 4
+num_workers: 2
+scene_type: occ_temp
+max_window_size: 16
+vis: false
+start_type: stand
+
+load_language: true
+load_scene: true
+use_pi: true
+load_scene_goal: true
+load_pelvis_goal: true
+load_object_goal: true
+
+use_random_frame_bps: true
+use_object_keypoints: true
+add_object_voxel: true
+loss_w_obj_pts: 50
+loss_w_fk: 50
+
+# Stage-I geometry losses. Local HOI terms see a detached predicted object
+# pose; object keypoint velocity remains attached to the global branch.
+loss_w_hoi_wrist: 0.5
+loss_w_hoi_surface: 2.0
+loss_w_hoi_penetration: 10.0
+loss_w_obj_velocity: 1.0
+loss_w_foot_skating: 1.0
+interaction_penetration_tolerance: 0.005
+foot_contact_velocity_threshold: 0.02
+auto_regre_num: 2
+
+# Current/goal occupancy plus temporal occupancies at frames 5, 10 and 15.
+temp_voxel_num: 3
+
+# The reported experiment trains the denoiser and condition encoders from
+# scratch. Initialization is exposed only for controlled ablations.
+baseline_ckpt: ""
+freeze_condition_encoders: false
+normalization_stats: null
+human_global_rotation_basis: legacy_coarse_stage_smplx_global_recanonicalized
+smplx_param_frame: legacy_coarse_stage_state
+render_frame: metric_y_up
+
+start_epoch: 0
+ckpt_path: ""
+
+hydra:
+  run:
+    dir: ${exp_dir}

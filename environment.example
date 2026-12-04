@@ -1,0 +1,25 @@
+# Dataset construction inputs.
+export INTERWEAVE_REPO_ROOT=/path/to/InterWeave
+export INTERWEAVE_DATA_ROOT=/path/to/InterWeave-data
+export INTERWEAVE_DATASET_ROOT=/path/to/InterWeave-data/dataset
+export INTERACT_ROOT=/path/to/InterAct
+export TRUMANS_RELEASE_ROOT=/path/to/TRUMANS/Data_release
+export STAGE1_TRAIN_ROOT=/path/to/stage1-compatible-train-arrays
+export OBJECT_BPS_PATH=/path/to/object-bps-basis.pt
+
+# Stage-I repository root.
+export ROOT_DIR="${INTERWEAVE_REPO_ROOT}/model_training"
+
+# Stage-II training artifacts.
+export INTERWEAVE_STAGE2_OUTPUT=/path/to/new/stage2-output
+export STAGE2_MANIFEST=/path/to/stage2_manifest_v1.json
+export STAGE2_HAND_CACHE_MANIFEST=/path/to/hand_cache_manifest.json
+export STAGE2_STATS=/path/to/stage2_fullbody_stats_v2_train.pt
+# Leave empty when Stage II is trained from scratch.
+export STAGE2_INIT_CHECKPOINT=
+export STAGE1_SHA256=
+
+# Distributed execution.
+export GPU_IDS=0,1,2,3,4,5,6,7
+export NPROC_PER_NODE=8
+export MASTER_PORT=29625

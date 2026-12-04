@@ -1,0 +1,15 @@
+pelvis:
+  _target_: models.coarse_diffusion.Sampler
+  device: ${device}
+  mask_ind: ${guidance.pelvis.mask_ind}
+  emb_f: ${guidance.pelvis.emb_f}
+  batch_size: ${batch_size}
+  channel: 232
+  auto_regre_num: ${auto_regre_num}
+  timesteps: 500
+  ddim_timesteps: 50
+  cm_timesteps: 16
+  w: ${w}
+  scene_type: ${scene_type}
+  temp_voxel_num: ${temp_voxel_num}
+  is_mix: false

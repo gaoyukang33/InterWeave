@@ -1,0 +1,26 @@
+interweave_stage1:
+  _target_: models.stage1_denoiser.TwoStageHOSIDenoiser
+  dim_model: 512
+  num_heads: 16
+  num_layers: 8
+  dropout_p: 0.1
+  nb_voxels: ${dataset.nb_voxels}
+  free_p: 0.1
+  scene_type: ${scene_type}
+  load_scene: ${load_scene}
+  load_language: ${load_language}
+  load_scene_goal: ${load_scene_goal}
+  load_pelvis_goal: ${load_pelvis_goal}
+  load_object_goal: ${load_object_goal}
+  language_feature_dim: 768
+  temp_voxel_num: ${temp_voxel_num}
+  is_mix: false
+
+  # Optional initialization for controlled ablations. The reported model uses
+  # an empty value and trains the condition encoders jointly.
+  baseline_ckpt: ${baseline_ckpt}
+  freeze_condition_encoders: ${freeze_condition_encoders}
+  normalization_stats: ${normalization_stats}
+
+  # Optional resume/evaluation checkpoint.
+  ckpt: ${ckpt_path}

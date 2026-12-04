@@ -1,0 +1,87 @@
+defaults:
+  - _self_
+  - dataset: unified
+  - guidance:
+      - stage1
+  - model:
+      - stage1
+  - sampler:
+      - stage1
+
+exp_name: interweave_stage1_sampling
+unified_backend: interweave_v2_fourstate
+ckpt_path: ???
+dataset_norm_path: ???
+checkpoint_objective: diffusion
+checkpoint_provenance_path: null
+
+train: false
+load_state_dict: true
+batch_size: 1
+device: cuda:0
+use_tensorboard: false
+ckpt_interval: 10
+
+w: 1
+interp_s: 3
+num_gpus: 1
+num_workers: 0
+scene_type: occ_temp
+max_window_size: 16
+start_type: stand
+load_language: true
+load_scene: true
+use_pi: true
+load_scene_goal: true
+load_pelvis_goal: true
+load_object_goal: true
+auto_regre_num: 2
+use_object_keypoints: true
+use_random_frame_bps: true
+add_object_voxel: true
+guidance_weight: 1
+temp_voxel_num: 3
+
+sample_type: ddim
+comparison_timesteps: 50
+sampling_ablation_mode: true
+random_seed: 42
+allow_existing_output: false
+require_checkpoint_metadata: false
+contract_only: false
+smoke_test_mode: false
+
+baseline_ckpt: ""
+freeze_condition_encoders: false
+normalization_stats: null
+force_model_is_loco: null
+native_yup_checkpoint_compat: false
+force_need_scene: null
+force_need_object: null
+zero_obj_bps: false
+zero_text_embedding: false
+recompute_transformed_obj_bps: false
+object_bps_basis_path: null
+object_bps_chunk_size: 256
+fit_pose_to_joints: false
+collision_refine:
+  enabled: false
+
+test_data_dir: ???
+output_dir: ???
+object_root: ???
+object_sdf_root: null
+scene_sdf_root: null
+generation_only: true
+save_motion_params: true
+save_vis_npz: false
+save_results_json: false
+max_scenes: 0
+max_items_per_scene: 0
+
+vis: false
+exp_dir: ${oc.env:ROOT_DIR}/results/outputs
+
+hydra:
+  run:
+    dir: ${exp_dir}
