@@ -48,6 +48,16 @@ bash install.sh
 conda activate interweave
 ```
 
+## Configuration
+
+`environment.example` lists the environment variables used by dataset construction, training, and inference. Copy it, fill in your local paths, and source it before running the scripts:
+
+```bash
+cp environment.example environment.local
+# edit environment.local
+source environment.local
+```
+
 ## Dataset Preparation
 
 We provide two options for preparing the data. Users can download the processed
