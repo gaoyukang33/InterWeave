@@ -1,4 +1,4 @@
-# InterWeave
+# InterWeave: Bring Human–Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation
 
 <p align="center">
   <img src="assets/teaser.png" width="100%" alt="InterWeave teaser">
@@ -56,12 +56,12 @@ the required input format below.
 
 ### 1. Download the Processed Dataset
 
-Download [InterWeave-HOSI](https://huggingface.co/datasets/gaoyukang33/InterWeave)
+Download [InterWeave](https://huggingface.co/datasets/gaoyukang33/InterWeave)
 and extract it to a local directory.
 The dataset is organized as follows:
 
 ```text
-InterWeave-HOSI/
+InterWeave/
 |-- manifest.jsonl
 |-- schema.json
 |-- summary.json
@@ -77,7 +77,7 @@ InterWeave-HOSI/
 Set the dataset root and verify the extracted files:
 
 ```bash
-export INTERWEAVE_DATASET_ROOT=/path/to/InterWeave-HOSI
+export INTERWEAVE_DATASET_ROOT=/path/to/InterWeave
 python "${INTERWEAVE_DATASET_ROOT}/tools/verify_dataset.py" \
   "${INTERWEAVE_DATASET_ROOT}"
 ```
@@ -206,7 +206,7 @@ normalization statistics:
 
 ```bash
 bash model_training/code/scripts/prepare_stage2.sh \
-  /path/to/InterWeave-HOSI \
+  /path/to/InterWeave \
   /path/to/stage1-checkpoint.pth \
   /path/to/stage2-artifacts \
   cuda:0
@@ -234,7 +234,7 @@ AdamW, and AMP. Checkpoints are saved to
 ```bash
 python model_training/code/infer_stage1.py \
   --checkpoint /path/to/stage1-checkpoint.pth \
-  --dataset-root /path/to/InterWeave-HOSI \
+  --dataset-root /path/to/InterWeave \
   --task-root /path/to/task-jsons \
   --output-dir /path/to/stage1-results \
   --object-root /path/to/object-meshes \
@@ -262,13 +262,6 @@ python model_training/code/infer_stage2.py \
 Stage II recursively processes every `*_motion_params.pkl` produced by Stage I.
 Use `python model_training/code/infer_stage1.py --help` or
 `python model_training/code/infer_stage2.py --help` for additional options.
-
-## Tests
-
-```bash
-pytest model_training/code/tests
-python tools/audit_submission.py .
-```
 
 ## Citation
 
