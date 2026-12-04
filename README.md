@@ -5,9 +5,15 @@
 </p>
 
 <p align="center">
-  <a href="https://gaoyukang33.github.io/InterWeave.web/">Project Page</a> ·
-  <a href="https://huggingface.co/datasets/gaoyukang33/InterWeave">Dataset</a> ·
-  <a href="https://github.com/gaoyukang33/InterWeave">Code</a>
+  <a href="https://gaoyukang33.github.io/InterWeave.web/">
+    <img src="https://img.shields.io/badge/Project-Page-97ca00?style=for-the-badge&labelColor=555555&logo=googlechrome&logoColor=white" alt="Project Page">
+  </a>
+  <a href="https://huggingface.co/datasets/gaoyukang33/InterWeave">
+    <img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffcc4d?style=for-the-badge&labelColor=555555&logo=huggingface&logoColor=white" alt="Dataset">
+  </a>
+  <a href="https://github.com/gaoyukang33/InterWeave">
+    <img src="https://img.shields.io/badge/GitHub-Code-181717?style=for-the-badge&labelColor=555555&logo=github&logoColor=white" alt="Code">
+  </a>
 </p>
 
 ## Repository Structure
