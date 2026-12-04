@@ -21,7 +21,6 @@
 ```text
 InterWeave/
 |-- install.sh
-|-- environment.example
 |-- requirements.txt
 |-- dataset_construction/
 |   `-- scripts/                 # scene augmentation and annotations
@@ -46,16 +45,6 @@ Install the dependencies and activate the environment:
 ```bash
 bash install.sh
 conda activate interweave
-```
-
-## Configuration
-
-`environment.example` lists the environment variables used by dataset construction, training, and inference. Copy it, fill in your local paths, and source it before running the scripts:
-
-```bash
-cp environment.example environment.local
-# edit environment.local
-source environment.local
 ```
 
 ## Dataset Preparation
